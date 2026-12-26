@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Our Date</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="card">
+    <p class="eyebrow">LET'S MAKE IT HAPPEN</p>
+
+    <h1>Plan natin? 💗</h1>
+    <p class="subtitle">Choose our date and what we'll do.</p>
+
+    <form id="dateForm" action="https://formspree.io/f/mqpbwykg" method="POST">
+
+        <div class="input-group">
+            <label for="date">📅 Date</label>
+            <input
+                type="date"
+                id="date"
+                name="Date"
+                min="2026-12-27"
+                max="2026-12-27"
+                value="2026-12-27"
+                required
+            >
+        </div>
+
+        <div class="input-group">
+            <label for="time">🕒 Time (Philippine Time)</label>
+            <input
+                type="time"
+                id="time"
+                name="Time"
+                required
+            >
+        </div>
+
+        <h2>What should we do?</h2>
+
+        <div class="activity-grid">
+
+            <label class="activity">
+                <input type="radio" name="Activity" value="FT tayo 🍝" required>
+                <span>🍝 FT tayo</span>
+            </label>
+
+            <label class="activity">
+                <input type="radio" name="Activity" value="Kape tayo ☕">
+                <span>☕ Kape tayo</span>
+            </label>
+
+            <label class="activity">
+                <input type="radio" name="Activity" value="Hanap spot 🌳">
+                <span>🌳 Hanap spot</span>
+            </label>
+
+            <label class="activity">
+                <input type="radio" name="Activity" value="Gala tayo 💗">
+                <span>💗 Gala tayo</span>
+            </label>
+
+        </div>
+
+        <button type="submit" class="btn lock-btn">
+            Lock in 💌
+        </button>
+
+    </form>
+
+    <a href="index.html" class="back-link">← Go back</a>
+</main>
+
+<script>
+const form = document.getElementById("dateForm");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            window.location.href = "locked.html";
+        } else {
+            alert("Something went wrong. Please try again.");
+            button.disabled = false;
+            button.textContent = "Lock in 💌";
+        }
+
+    } catch (error) {
+        alert("Submission failed. Please check your connection.");
+        button.disabled = false;
+        button.textContent = "Lock in 💌";
+    }
+});
+</script>
+
+</body>
+</html>

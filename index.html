@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tara Pahangin Tayo?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">A VERY IMPORTANT QUESTION</p>
+      <img src="heart.gif" class="cute-gif" alt="Bear holding a heart" />
+      <h1>Tara pahangin tayo?</h1>
+      <p class="subtitle">May lakad tayo. 💗</p>
+      <div class="buttons">
+        <a href="date.html" class="btn yes-btn">Sige 💕</a>
+        <button type="button" class="btn no-btn" id="noButton">Ayoko 😢</button>
+        <script>
+          const messages = [
+            "Talaga ba? 😭",
+            "Pag-isipan mo muna",
+            "Libre na kita oh 🥹",
+            "Kahit saglit lang",
+            "Di ka ba naaawa sakin? 😔",
+            "Baka ito na chance natin",
+            "Please naman ohhh",
+            "Sige na, once lang 😭",
+            "Wag mo naman ako i-reject",
+            "Last chance mo na HAHAHA",
+            "Sure na sure ka na talaga?",
+            "Baka pagsisihan mo 'to",
+            "ISA PANG CHANCE PLEASE",
+            "Sige na, pahangin lang tayo 💗",
+          ];
+
+          let clickCount = 0;
+
+          document
+            .getElementById("noButton")
+            .addEventListener("click", function () {
+              this.textContent = messages[clickCount];
+
+              clickCount = (clickCount + 1) % messages.length;
+            });
+        </script>
+      </div>
+    </main>
+  </body>
+</html>
